@@ -1,0 +1,85 @@
+@layer components {
+  .eyebrow {
+    @apply font-mono text-[11px] tracking-[0.28em] uppercase text-brand-cyan/80;
+  }
+
+  .section-heading {
+    @apply font-display text-3xl sm:text-5xl font-semibold tracking-tight text-snow;
+  }
+
+  .gradient-text {
+    @apply bg-brand-gradient bg-clip-text text-transparent;
+  }
+
+  .gradient-text-animated {
+    background-image: linear-gradient(90deg, #8b7cff, #22d3ee, #34f5c5, #8b7cff);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    @apply animate-shimmer;
+  }
+
+  .glass-panel {
+    @apply bg-ink-900/60 border border-white/[0.07] backdrop-blur-xl;
+  }
+
+  .tag {
+    @apply rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1 text-xs font-mono text-mist;
+  }
+
+  .noise-overlay {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  }
+
+  /* Card with a cursor-following spotlight (see ui/SpotlightCard.jsx) */
+  .spotlight-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.025);
+    transition: border-color 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
+  }
+  .spotlight-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(139, 124, 255, 0.16),
+      rgba(34, 211, 238, 0.05) 40%,
+      transparent 65%
+    );
+  }
+  .spotlight-card:hover {
+    border-color: rgba(139, 124, 255, 0.4);
+    background: rgba(255, 255, 255, 0.04);
+  }
+  .spotlight-card:hover::before {
+    opacity: 1;
+  }
+  .spotlight-card > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+/* ---- Hero "App flow" diagram ---- */
+.flow-node { fill: rgba(255, 255, 255, 0.04); stroke: rgba(255, 255, 255, 0.14); stroke-width: 1; }
+.flow-label { font-family: "JetBrains Mono", monospace; font-size: 11px; fill: #f5f7ff; }
+.flow-sub { font-family: "JetBrains Mono", monospace; font-size: 9px; fill: #6b7390; }
+.request-pulse {
+  fill: #22d3ee;
+  offset-path: path("M70,50 L250,50 L250,120 L400,120 L400,190 L250,190 L250,260 L70,260");
+  animation: flow-travel 3.4s linear infinite;
+  filter: drop-shadow(0 0 7px #22d3ee);
+}
+@keyframes flow-travel { to { offset-distance: 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  .request-pulse { animation: none; offset-distance: 0%; }
+}
